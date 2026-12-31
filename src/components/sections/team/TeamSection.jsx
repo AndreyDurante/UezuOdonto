@@ -57,7 +57,7 @@ export function TeamSection({ dentists, loading, error, onRetry }) {
         <SectionHeader
           kicker="EQUIPE"
           title="Dentistas experientes em diversas frentes."
-          subtitle="Profissionais com agendas próprias e atendimento coordenado — escolha seu dentista no agendamento ou deixe a atribuição automática."
+          subtitle="Conheça os profissionais e suas especialidades."
           rightSlot={
             <div className="hidden lg:flex items-center gap-[10px] pb-[4px]">
               <button

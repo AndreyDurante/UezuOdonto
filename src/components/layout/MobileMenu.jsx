@@ -1,6 +1,6 @@
-import { NAV_ITEMS } from '../../data/clinicData'
+import { CLINIC_INFO, NAV_ITEMS } from '../../data/clinicData'
 
-export function MobileMenu({ isOpen, onClose, onScheduleClick }) {
+export function MobileMenu({ isOpen, onClose }) {
   if (!isOpen) return null
 
   return (
@@ -23,16 +23,12 @@ export function MobileMenu({ isOpen, onClose, onScheduleClick }) {
           </a>
         ))}
         <div className="pt-[12px] mt-[4px] border-t border-border">
-          <button
-            type="button"
-            onClick={() => {
-              onClose()
-              onScheduleClick()
-            }}
-            className="w-full h-[46px] rounded-pill bg-accent text-white text-[14px] font-medium hover:bg-accent-deep transition-colors cursor-pointer"
+          <a
+            href={CLINIC_INFO.whatsappUrl}
+            className="flex w-full h-[46px] items-center justify-center rounded-pill bg-accent text-white text-[14px] font-medium hover:bg-accent-deep transition-colors cursor-pointer"
           >
-            Agendar consulta
-          </button>
+            Fale pelo WhatsApp
+          </a>
         </div>
       </nav>
     </div>

@@ -1,8 +1,9 @@
 import { Badge } from '../../ui/Badge'
 import { Button } from '../../ui/Button'
 import { ArrowRightIcon, CloseIcon, ServiceIcon } from '../../icons/Icons'
+import { CLINIC_INFO } from '../../../data/clinicData'
 
-export function CatalogModal({ isOpen, onClose, onSelectService, procedures }) {
+export function CatalogModal({ isOpen, onClose, procedures }) {
   if (!isOpen) return null
 
   return (
@@ -60,14 +61,12 @@ export function CatalogModal({ isOpen, onClose, onSelectService, procedures }) {
               <div className="flex items-center justify-between gap-[12px] pt-[12px] border-t border-border">
                 {service.idealFor && <span className="text-[12px] text-ink-subtle truncate">Ideal para: {service.idealFor}</span>}
                 <Button
+                  as="a"
+                  href={CLINIC_INFO.whatsappUrl}
                   size="sm"
                   className="ml-auto"
-                  onClick={() => {
-                    onClose()
-                    onSelectService(service)
-                  }}
                 >
-                  <span>Agendar</span>
+                  <span>Fale pelo WhatsApp</span>
                   <ArrowRightIcon size={13} />
                 </Button>
               </div>

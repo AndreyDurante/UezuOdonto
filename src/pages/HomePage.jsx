@@ -11,9 +11,6 @@ import { ServicesSection } from '../components/sections/services/ServicesSection
 import { ContactSection } from '../components/sections/contact/ContactSection'
 
 export function HomePage() {
-  const [formMode, setFormMode] = useState('consulta')
-  const [selectedServiceId, setSelectedServiceId] = useState('')
-  const [submittedRequest, setSubmittedRequest] = useState(null)
   const [procedures, setProcedures] = useState([])
   const [proceduresLoading, setProceduresLoading] = useState(true)
   const [proceduresError, setProceduresError] = useState('')
@@ -27,7 +24,6 @@ export function HomePage() {
       .then((items) => {
         if (!active) return
         setProcedures(items)
-        setSelectedServiceId((current) => current || items[0]?._id || '')
         setProceduresError('')
       })
       .catch((error) => {
@@ -68,9 +64,6 @@ export function HomePage() {
     listarProcedimentos()
       .then((items) => {
         setProcedures(items)
-        setSelectedServiceId((current) =>
-          items.some((item) => item._id === current) ? current : items[0]?._id || '',
-        )
       })
       .catch((error) => setProceduresError(error.message))
       .finally(() => setProceduresLoading(false))
@@ -88,29 +81,13 @@ export function HomePage() {
       .finally(() => setDentistsLoading(false))
   }
 
-  const scrollToContact = () => {
-    const target = document.getElementById('contato')
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth' })
-    }
-  }
-
-  const handleSelectService = (service) => {
-    setFormMode('consulta')
-    if (service?._id) {
-      setSelectedServiceId(service._id)
-    }
-    setSubmittedRequest(null)
-    scrollToContact()
-  }
-
   return (
     <div className="min-h-screen flex flex-col bg-surface text-ink">
-      <Header onScheduleClick={scrollToContact} />
+      <Header />
 
       <main className="flex-1 flex flex-col w-full">
-        <HeroSection onScheduleClick={scrollToContact} />
-        <ProceduresSection onScheduleClick={scrollToContact} />
+        <HeroSection />
+        <ProceduresSection />
         <TeamSection
           dentists={dentists}
           loading={dentistsLoading}
@@ -123,25 +100,8 @@ export function HomePage() {
           loading={proceduresLoading}
           error={proceduresError}
           onRetry={reloadProcedures}
-          onSelectService={handleSelectService}
         />
-        <ContactSection
-          procedures={procedures}
-          proceduresLoading={proceduresLoading}
-          proceduresError={proceduresError}
-          onRetryProcedures={reloadProcedures}
-          dentists={dentists}
-          dentistsLoading={dentistsLoading}
-          dentistsError={dentistsError}
-          onRetryDentists={reloadDentists}
-          mode={formMode}
-          onModeChange={setFormMode}
-          serviceId={selectedServiceId}
-          onServiceChange={setSelectedServiceId}
-          submitted={submittedRequest}
-          onSubmittedChange={setSubmittedRequest}
-          onResetSubmitted={() => setSubmittedRequest(null)}
-        />
+        <ContactSection />
       </main>
 
       <Footer />

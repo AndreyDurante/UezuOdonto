@@ -1,11 +1,11 @@
 import { useState } from 'react'
-import { NAV_ITEMS } from '../../data/clinicData'
+import { CLINIC_INFO, NAV_ITEMS } from '../../data/clinicData'
 import { BrandLogo } from '../ui/BrandLogo'
 import { Button } from '../ui/Button'
 import { CloseIcon, MenuIcon } from '../icons/Icons'
 import { MobileMenu } from './MobileMenu'
 
-export function Header({ onScheduleClick }) {
+export function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
 
   return (
@@ -37,10 +37,11 @@ export function Header({ onScheduleClick }) {
             <Button
               size="sm"
               className="lg:px-[20px] lg:py-[10px] lg:text-[13px] lg:leading-[18px] lg:tracking-[0.01em]"
-              onClick={onScheduleClick}
+              as="a"
+              href={CLINIC_INFO.whatsappUrl}
             >
-              <span className="lg:hidden">Agendar</span>
-              <span className="hidden lg:inline">Agendar consulta</span>
+              <span className="lg:hidden">WhatsApp</span>
+              <span className="hidden lg:inline">Fale pelo WhatsApp</span>
             </Button>
             <button
               type="button"
@@ -59,7 +60,6 @@ export function Header({ onScheduleClick }) {
       <MobileMenu
         isOpen={menuOpen}
         onClose={() => setMenuOpen(false)}
-        onScheduleClick={onScheduleClick}
       />
     </>
   )

@@ -8,7 +8,7 @@ import { ServiceCard } from './ServiceCard'
 import { EvaluationCtaCard } from './EvaluationCtaCard'
 import { CatalogModal } from './CatalogModal'
 
-export function ServicesSection({ procedures, loading, error, onRetry, onSelectService }) {
+export function ServicesSection({ procedures, loading, error, onRetry }) {
   const [catalogOpen, setCatalogOpen] = useState(false)
 
   const services = useMemo(() => procedures.map((procedure, index) => {
@@ -40,14 +40,6 @@ export function ServicesSection({ procedures, loading, error, onRetry, onSelectS
     : error
       ? 'Não foi possível carregar o catálogo de procedimentos.'
       : `Catálogo com ${services.length} ${services.length === 1 ? 'procedimento' : 'procedimentos'}.`
-
-  const handleEvaluationClick = () => {
-    const evaluation = services.find((service) =>
-      service.name.toLocaleLowerCase('pt-BR').includes('avalia'),
-    )
-    const selected = evaluation ?? services[0]
-    if (selected) onSelectService(selected)
-  }
 
   return (
     <Section id="servicos" surface="default">
@@ -83,9 +75,9 @@ export function ServicesSection({ procedures, loading, error, onRetry, onSelectS
           <>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[16px] lg:gap-[24px]">
               {featuredServices.map((service) => (
-                <ServiceCard key={service.id} service={service} onSelect={onSelectService} />
+                <ServiceCard key={service.id} service={service} />
               ))}
-              <EvaluationCtaCard onScheduleEvaluation={handleEvaluationClick} />
+              <EvaluationCtaCard />
             </div>
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-[12px] pt-[4px] lg:pt-[12px]">
               <span className="text-[13px] leading-[16px] text-ink-subtle">
@@ -107,7 +99,6 @@ export function ServicesSection({ procedures, loading, error, onRetry, onSelectS
       <CatalogModal
         isOpen={catalogOpen}
         onClose={() => setCatalogOpen(false)}
-        onSelectService={onSelectService}
         procedures={services}
       />
     </Section>

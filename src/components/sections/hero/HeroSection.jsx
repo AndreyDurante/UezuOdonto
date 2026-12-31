@@ -5,7 +5,7 @@ import { Badge } from '../../ui/Badge'
 import { Button } from '../../ui/Button'
 import { ArrowRightIcon, PlayCircleIcon } from '../../icons/Icons'
 
-export function HeroSection({ onScheduleClick }) {
+export function HeroSection() {
   return (
     <section
       id="inicio"
@@ -14,7 +14,7 @@ export function HeroSection({ onScheduleClick }) {
       {/* Background photo */}
       <img
         src={heroClinicBg}
-        alt="Consultório odontológico moderno e minimalista da DuranteOdonto"
+        alt="Consultório odontológico moderno e minimalista do Consultório Odontológico Uezu"
         className="absolute inset-0 size-full object-cover object-center pointer-events-none select-none"
       />
 
@@ -61,10 +61,11 @@ export function HeroSection({ onScheduleClick }) {
             <Button
               variant="primary"
               size="lg"
-              onClick={onScheduleClick}
+              as="a"
+              href={CLINIC_INFO.whatsappUrl}
               className="w-full sm:w-auto h-[48px] lg:h-auto tracking-[0.005em]"
             >
-              <span>Agendar consulta</span>
+              <span>Fale pelo WhatsApp</span>
               <ArrowRightIcon size={16} />
             </Button>
 
@@ -85,7 +86,7 @@ export function HeroSection({ onScheduleClick }) {
         <div className="flex items-end justify-center w-full lg:w-[520px] h-[310px] sm:h-[380px] lg:h-[626px] shrink-0 self-center lg:self-end">
           <img
             src={heroDentist}
-            alt="Dentista da DuranteOdonto sorrindo de jaleco"
+            alt="Dentista do Consultório Odontológico Uezu sorrindo de jaleco"
             className="h-full w-auto max-w-full object-contain object-bottom select-none pointer-events-none"
           />
         </div>

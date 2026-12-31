@@ -1,8 +1,9 @@
 import { Badge } from '../../ui/Badge'
 import { Button } from '../../ui/Button'
 import { ArrowRightIcon } from '../../icons/Icons'
+import { CLINIC_INFO } from '../../../data/clinicData'
 
-export function EvaluationCtaCard({ onScheduleEvaluation }) {
+export function EvaluationCtaCard() {
   return (
     <div className="flex flex-col justify-between p-[24px] lg:p-[30px] rounded-[18px] gap-[20px] bg-accent border border-accent-deep h-full">
       <div className="flex flex-col gap-[12px]">
@@ -25,12 +26,13 @@ export function EvaluationCtaCard({ onScheduleEvaluation }) {
       </div>
 
       <Button
+        as="a"
+        href={CLINIC_INFO.whatsappUrl}
         variant="inverted"
         size="md"
-        onClick={onScheduleEvaluation}
         className="w-fit px-[22px] py-[13px] text-[14px] font-semibold"
       >
-        <span>Agendar avaliação</span>
+        <span>Fale pelo WhatsApp</span>
         <ArrowRightIcon size={15} strokeWidth={1.7} />
       </Button>
     </div>

@@ -9,7 +9,7 @@ import { VideoListItem } from './VideoListItem'
 import { InstagramPill } from './InstagramPill'
 import { VideoPreviewModal } from './VideoPreviewModal'
 
-export function ProceduresSection({ onScheduleClick }) {
+export function ProceduresSection() {
   const [activeIndex, setActiveIndex] = useState(0)
   const [modalVideo, setModalVideo] = useState(null)
 
@@ -75,7 +75,6 @@ export function ProceduresSection({ onScheduleClick }) {
       <VideoPreviewModal
         video={modalVideo}
         onClose={() => setModalVideo(null)}
-        onSchedule={onScheduleClick}
       />
     </Section>
   )

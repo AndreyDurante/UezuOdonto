@@ -1,11 +1,11 @@
 import { Badge } from '../../ui/Badge'
 import { ArrowUpRightIcon, ServiceIcon } from '../../icons/Icons'
+import { CLINIC_INFO } from '../../../data/clinicData'
 
-export function ServiceCard({ service, onSelect }) {
+export function ServiceCard({ service }) {
   return (
-    <button
-      type="button"
-      onClick={() => onSelect(service)}
+    <a
+      href={CLINIC_INFO.whatsappUrl}
       className="group flex flex-col justify-between text-left p-[24px] lg:p-[28px] rounded-[18px] gap-[18px] lg:gap-[20px] bg-surface-elevated border border-border hover:border-border-blue transition-colors cursor-pointer h-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
     >
       <div className="flex flex-col gap-[16px] w-full">
@@ -27,6 +27,6 @@ export function ServiceCard({ service, onSelect }) {
         {service.idealFor && <span className="text-[12px] font-medium leading-[16px] text-ink-subtle">Ideal para: {service.idealFor}</span>}
         <ArrowUpRightIcon size={15} className="ml-auto text-accent transition-transform duration-150 group-hover:translate-x-[2px] group-hover:-translate-y-[2px]" />
       </div>
-    </button>
+    </a>
   )
 }

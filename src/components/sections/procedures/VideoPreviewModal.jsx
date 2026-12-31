@@ -3,7 +3,7 @@ import { Button } from '../../ui/Button'
 import { CloseIcon, InstagramIcon, PlayTriangleIcon } from '../../icons/Icons'
 import { CLINIC_INFO } from '../../../data/clinicData'
 
-export function VideoPreviewModal({ video, onClose, onSchedule }) {
+export function VideoPreviewModal({ video, onClose }) {
   if (!video) return null
 
   return (
@@ -78,13 +78,11 @@ export function VideoPreviewModal({ video, onClose, onSchedule }) {
             </a>
 
             <Button
+              as="a"
+              href={CLINIC_INFO.whatsappUrl}
               size="md"
-              onClick={() => {
-                onClose()
-                onSchedule()
-              }}
             >
-              Agendar avaliação
+              Fale pelo WhatsApp
             </Button>
           </div>
         </div>
