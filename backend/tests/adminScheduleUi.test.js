@@ -1,25 +1,34 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import test from 'node:test';
-import {
-  dataAgendaParaIntervalo,
-  formatarDataHoraSaoPaulo,
-  STATUS_TRANSITIONS,
-} from '../../src/services/adminSchedule.js';
 
-test('o filtro diário abrange o dia civil de São Paulo e exclui a meia-noite seguinte', () => {
-  const { de, ate } = dataAgendaParaIntervalo('2026-12-29');
-  assert.equal(de, '2026-12-29T03:00:00.000Z');
-  assert.equal(ate, '2026-12-30T02:59:59.999Z');
+const adminPage = await readFile(new URL('../../src/pages/AdminPage.jsx', import.meta.url), 'utf8');
+const adminApi = await readFile(new URL('../../src/services/adminApi.js', import.meta.url), 'utf8');
+const dentistsApi = await readFile(new URL('../../src/services/dentistasApi.js', import.meta.url), 'utf8');
+const proceduresApi = await readFile(new URL('../../src/services/procedimentosApi.js', import.meta.url), 'utf8');
+
+test('admin frontend retains administrator login and logout', () => {
+  assert.match(adminPage, /entrarAdmin\(email, senha\)/);
+  assert.match(adminPage, /obterSessaoAdmin\(\)/);
+  assert.match(adminPage, /sairAdmin\(\)/);
+  assert.match(adminApi, /\/admin\/login/);
+  assert.match(adminApi, /\/admin\/logout/);
 });
 
-test('horários da agenda são exibidos no fuso de São Paulo', () => {
-  assert.match(formatarDataHoraSaoPaulo('2026-12-29T15:30:00.000Z'), /12:30/);
+test('admin frontend retains dentist and procedure management', () => {
+  for (const operation of ['listarDentistasAdmin', 'criarDentista', 'atualizarDentista', 'desativarDentista']) {
+    assert.match(dentistsApi, new RegExp(`export function ${operation}\\b`));
+    assert.match(adminPage, new RegExp(`\\b${operation}\\(`));
+  }
+  for (const operation of ['listarProcedimentosAdmin', 'criarProcedimento', 'atualizarProcedimento', 'desativarProcedimento']) {
+    assert.match(proceduresApi, new RegExp(`export function ${operation}\\b`));
+    assert.match(adminPage, new RegExp(`\\b${operation}\\(`));
+  }
+  assert.match(adminPage, /Especialidades/);
+  assert.match(adminPage, /Duração \(minutos\)/);
 });
 
-test('a UI só oferece as transições de status definidas pelo backend', () => {
-  assert.deepEqual(STATUS_TRANSITIONS.pendente, ['aprovado', 'recusado', 'cancelado']);
-  assert.deepEqual(STATUS_TRANSITIONS.aprovado, ['cancelado', 'concluido']);
-  assert.deepEqual(STATUS_TRANSITIONS.recusado, []);
-  assert.deepEqual(STATUS_TRANSITIONS.cancelado, []);
-  assert.deepEqual(STATUS_TRANSITIONS.concluido, []);
+test('admin frontend contains no appointment or schedule controls', () => {
+  assert.doesNotMatch(adminPage, /admin\/agendamentos|admin\/bloqueios|STATUS_TRANSITIONS|listAgendamentos|expediente semanal|Expediente semanal|agenda-date|pendentes/i);
+  assert.doesNotMatch(adminApi, /agendamentos|bloqueios/);
 });
