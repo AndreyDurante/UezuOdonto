@@ -41,7 +41,6 @@ export function DentistCard({ member, isHighlighted = false }) {
       </div>
 
       <span className="block pt-[14px] lg:pt-[16px] border-t border-border text-[12px] font-medium leading-[16px] text-ink-subtle">
-        {member.schedule}
       </span>
     </article>
   )

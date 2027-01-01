@@ -51,10 +51,7 @@ export function HeroSection() {
             <span className="hidden lg:inline">
               {' '}
               e acompanhamento transparente em cada etapa
-            </span>{' '}
-            (
-            <strong className="font-semibold text-ink">{CLINIC_INFO.cro}</strong>
-            ).
+            </span>.
           </p>
 
           <div className="flex flex-col sm:flex-row sm:items-center w-full sm:w-auto pt-[6px] lg:pt-[10px] gap-[12px] lg:gap-[24px]">

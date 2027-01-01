@@ -8,11 +8,6 @@ import {
   opcoesCookieAdmin,
 } from '../middlewares/protegerAdmin.js';
 import { verificarCredenciaisAdmin } from '../config/adminAuth.js';
-import { atualizarStatusAgendamento, reatribuirDentistaAgendamento } from '../controllers/agendamentoController.js';
-import {
-  listarAgendamentos,
-  obterAgendamento,
-} from '../controllers/agendamentoController.js';
 import {
   listarTodosProcedimentos,
   obterProcedimento,
@@ -27,20 +22,7 @@ import {
   atualizarDentista,
   removerDentista,
 } from '../controllers/dentistaController.js';
-import {
-  listarBloqueios,
-  criarBloqueio,
-  removerBloqueio,
-} from '../controllers/bloqueioController.js';
-import {
-  validarConsultaAdminAgendamentos,
-  validarAtualizacaoStatusAgendamento,
-  validarReatribuicaoDentistaAgendamento,
-  validarCriacaoBloqueio,
-  validarDentista,
-  validarId,
-  validarProcedimento,
-} from '../middlewares/validarEntrada.js';
+import { validarDentista, validarId, validarProcedimento } from '../middlewares/validarEntrada.js';
 import { MongoOrMemoryRateLimitStore } from '../middlewares/rateLimitStore.js';
 
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -141,24 +123,6 @@ export function createAdminRouter() {
   router.patch('/dentistas/:id', validarId(), validarDentista(true), atualizarDentista);
   router.delete('/dentistas/:id', validarId(), removerDentista);
 
-  router.get('/agendamentos', validarConsultaAdminAgendamentos, listarAgendamentos);
-  router.get('/agendamentos/:id', validarId(), obterAgendamento);
-  router.patch(
-    '/agendamentos/:id/status',
-    validarId(),
-    validarAtualizacaoStatusAgendamento,
-    atualizarStatusAgendamento,
-  );
-  router.patch(
-    '/agendamentos/:id/dentista',
-    validarId(),
-    validarReatribuicaoDentistaAgendamento,
-    reatribuirDentistaAgendamento,
-  );
-
-  router.get('/bloqueios', listarBloqueios);
-  router.post('/bloqueios', validarCriacaoBloqueio, criarBloqueio);
-  router.delete('/bloqueios/:id', validarId(), removerBloqueio);
 
   return router;
 }

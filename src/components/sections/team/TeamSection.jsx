@@ -5,8 +5,6 @@ import { SectionHeader } from '../../ui/SectionHeader'
 import { ChevronLeftIcon, ChevronRightIcon } from '../../icons/Icons'
 import { DentistCard } from './DentistCard'
 
-const WEEKDAYS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb']
-
 function toTeamMember(dentist) {
   const initials = dentist.nome
     .replace(/^(Dra?\.\s*)/i, '')
@@ -16,10 +14,6 @@ function toTeamMember(dentist) {
     .map((part) => part[0])
     .join('')
     .toUpperCase()
-  const shifts = (dentist.expediente ?? []).map(
-    ({ diaSemana, inicio, fim }) => `${WEEKDAYS[diaSemana]} ${inicio}–${fim}`,
-  )
-
   return {
     id: dentist._id,
     initials,
@@ -27,7 +21,6 @@ function toTeamMember(dentist) {
     cro: dentist.cro,
     specialty: dentist.especialidades?.join(' · ') || 'Odontologia',
     description: dentist.descricao,
-    schedule: shifts.length ? shifts.join(' · ') : 'Consulte a disponibilidade da agenda',
   }
 }
 

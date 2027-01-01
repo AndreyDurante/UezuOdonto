@@ -49,7 +49,7 @@ export function CatalogModal({ isOpen, onClose, procedures }) {
                   <div className="flex items-center justify-center size-[34px] rounded-md bg-surface-blue border border-border-blue text-accent-deep">
                     <ServiceIcon name={service.icon} size={18} />
                   </div>
-                  <Badge variant="soft">{service.code} · {service.durationMin} min</Badge>
+                  <Badge variant="soft">{service.code}</Badge>
                 </div>
                 <div>
                   <h4 className="text-[16px] font-medium text-ink">{service.name}</h4>

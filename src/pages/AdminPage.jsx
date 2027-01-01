@@ -112,7 +112,6 @@ export function AdminPage() {
           descricao: dentist.descricao,
           especialidades: (dentist.especialidades ?? []).join(', '),
           ativo: Boolean(dentist.ativo),
-          expediente: dentist.expediente ?? [],
         }
       : { id: '', nome: '', cro: '', descricao: '', especialidades: '', ativo: true })
   }
@@ -156,8 +155,8 @@ export function AdminPage() {
     setProcedureNotice('')
     setProceduresError('')
     setProcedureDraft(procedure
-      ? { id: procedure._id, nome: procedure.nome, descricao: procedure.descricao, duracaoMin: String(procedure.duracaoMin) }
-      : { id: '', nome: '', descricao: '', duracaoMin: '' })
+      ? { id: procedure._id, nome: procedure.nome, descricao: procedure.descricao }
+      : { id: '', nome: '', descricao: '' })
   }
 
   async function salvarProcedimento(event) {
@@ -166,7 +165,6 @@ export function AdminPage() {
     setProceduresError('')
     setProcedureNotice('')
     const { id, ...dados } = procedureDraft
-    dados.duracaoMin = Number(dados.duracaoMin)
     try {
       const savedProcedure = await (id ? atualizarProcedimento(id, dados) : criarProcedimento(dados))
       setProcedures((items) => [...items.filter((item) => item._id !== savedProcedure._id), savedProcedure].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR')))
@@ -304,7 +302,6 @@ export function AdminPage() {
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2"><h3 className="text-lg font-semibold">{procedure.nome}</h3><span className={`rounded-full px-3 py-1 text-xs font-semibold ${procedure.ativo ? 'bg-emerald-50 text-emerald-800' : 'bg-slate-100 text-slate-700'}`}>{procedure.ativo ? 'Ativo' : 'Inativo'}</span></div>
                     <p className="mt-2 whitespace-pre-wrap text-sm text-ink-muted">{procedure.descricao}</p>
-                    <p className="mt-3 text-sm font-semibold">Duração: {procedure.duracaoMin} min</p>
                   </div>
                   <div className="flex gap-2">
                     <button className="rounded-lg border border-border px-3 py-2 text-sm font-semibold hover:border-accent" type="button" onClick={() => editarProcedimento(procedure)}>Editar</button>
@@ -316,7 +313,6 @@ export function AdminPage() {
                 <h3 className="text-lg font-semibold">{procedureDraft.id ? 'Editar procedimento' : 'Novo procedimento'}</h3>
                 <label className="block text-sm font-medium">Nome<input className="mt-2 block w-full rounded-lg border border-border bg-white px-3 py-2" required minLength={2} maxLength={120} value={procedureDraft.nome} onChange={(event) => setProcedureDraft({ ...procedureDraft, nome: event.target.value })} /></label>
                 <label className="block text-sm font-medium">Descrição<textarea className="mt-2 block w-full rounded-lg border border-border bg-white px-3 py-2" required minLength={1} maxLength={2000} rows={4} value={procedureDraft.descricao} onChange={(event) => setProcedureDraft({ ...procedureDraft, descricao: event.target.value })} /></label>
-                <label className="block text-sm font-medium">Duração (minutos)<input className="mt-2 block w-full rounded-lg border border-border bg-white px-3 py-2" type="number" required min="1" max="480" step="1" value={procedureDraft.duracaoMin} onChange={(event) => setProcedureDraft({ ...procedureDraft, duracaoMin: event.target.value })} /></label>
                 <div className="flex gap-2"><button className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white disabled:opacity-50" type="submit" disabled={procedureSaving}>{procedureSaving ? 'Salvando…' : 'Salvar'}</button><button className="rounded-lg border border-border px-4 py-2 text-sm font-semibold" type="button" disabled={procedureSaving} onClick={() => setProcedureDraft(null)}>Cancelar</button></div>
               </form>}
             </section>

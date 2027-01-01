@@ -25,7 +25,7 @@ test('admin frontend retains dentist and procedure management', () => {
     assert.match(adminPage, new RegExp(`\\b${operation}\\(`));
   }
   assert.match(adminPage, /Especialidades/);
-  assert.match(adminPage, /Duração \(minutos\)/);
+  assert.doesNotMatch(adminPage, /durationMin|duracaoMin/);
 });
 
 test('admin frontend contains no appointment or schedule controls', () => {

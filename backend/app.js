@@ -16,7 +16,6 @@ import apiCorsPolicy from './middlewares/corsPolicy.js';
 import createApiRateLimiter from './middlewares/apiRateLimiter.js';
 import procedimentoRoutes from './routes/procedimentoRoutes.js';
 import dentistaRoutes from './routes/dentistaRoutes.js';
-import agendamentoRoutes from './routes/agendamentoRoutes.js';
 import { createAdminRouter } from './routes/adminRoutes.js';
 import protegerAdmin from './middlewares/protegerAdmin.js';
 
@@ -48,7 +47,6 @@ export function createApp() {
 
   app.use('/api/procedimentos', procedimentoRoutes);
   app.use('/api/dentistas', dentistaRoutes);
-  app.use('/api/agendamentos', agendamentoRoutes);
   app.use('/admin', (req, res, next) => {
     if (req.method === 'POST' && req.path === '/login') return next();
     return protegerAdmin(req, res, next);

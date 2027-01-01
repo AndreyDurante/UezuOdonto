@@ -12,7 +12,7 @@ export const CLINIC_INFO = {
   instagramHandle: '@consultorio_uezu',
   instagramUrl: 'https://instagram.com/consultorio_uezu',
   yearsExperience: '12 anos',
-  satisfactionRate: '98%',
+  satisfactionRate: '100%',
 }
 
 export const NAV_ITEMS = [
@@ -79,9 +79,7 @@ export const TEAM_MEMBERS = [
     cro: 'CRO-SP 48.210',
     specialty: 'Ortodontia & Estética',
     description:
-      'Mais de 12 anos em alinhadores transparentes, planejamento digital e harmonização natural do sorriso.',
-    schedule: 'Agenda própria · Seg a Sáb',
-  },
+      'Mais de 12 anos em alinhadores transparentes, planejamento digital e harmonização natural do sorriso.',  },
   {
     id: 'rafael-mendes',
     initials: 'RM',
@@ -89,9 +87,7 @@ export const TEAM_MEMBERS = [
     cro: 'CRO-SP 51.904',
     specialty: 'Implantodontia & Reabilitação',
     description:
-      'Atuação em implantes guiados e próteses fixas, com foco em conforto, segurança e mastigação funcional.',
-    schedule: 'Agenda própria · Seg a Sáb',
-  },
+      'Atuação em implantes guiados e próteses fixas, com foco em conforto, segurança e mastigação funcional.',  },
   {
     id: 'camila-rocha',
     initials: 'CR',
@@ -99,9 +95,7 @@ export const TEAM_MEMBERS = [
     cro: 'CRO-SP 55.312',
     specialty: 'Clínica Geral & Prevenção',
     description:
-      'Cuidado preventivo acolhedor, profilaxia delicada e orientação objetiva para decisões conscientes.',
-    schedule: 'Agenda própria · Seg a Sáb',
-  },
+      'Cuidado preventivo acolhedor, profilaxia delicada e orientação objetiva para decisões conscientes.',  },
 ]
 
 export const TESTIMONIALS = [
@@ -150,9 +144,7 @@ export const PROCEDURES_CATALOG = [
     subtitle: 'Limpeza completa e check-up de rotina',
     description:
       'Remove tártaro, manchas leves e placa bacteriana para evitar cáries e manter a gengiva saudável.',
-    idealFor: 'revisão a cada 6 meses',
-    durationMin: 45,
-    badgeLabel: '45 min',
+    idealFor: 'revisão a cada 6 meses',    badgeLabel: '45 min',
     icon: 'sparkle',
     featured: true,
   },
@@ -163,9 +155,7 @@ export const PROCEDURES_CATALOG = [
     subtitle: 'Dentes mais brancos com segurança',
     description:
       'Reduz o amarelado causado por café, chá ou tempo, em consultório ou com moldeira guiada.',
-    idealFor: 'clarear o tom do sorriso',
-    durationMin: 60,
-    badgeLabel: '60 min',
+    idealFor: 'clarear o tom do sorriso',    badgeLabel: '60 min',
     icon: 'sun',
     featured: true,
   },
@@ -176,9 +166,7 @@ export const PROCEDURES_CATALOG = [
     subtitle: 'Ajuste de formato, lascas e cor',
     description:
       'Camadas finas de resina ou porcelana para corrigir dentes desgastados, manchados ou com espaços.',
-    idealFor: 'harmonizar o sorriso',
-    durationMin: 60,
-    badgeLabel: 'Avaliação',
+    idealFor: 'harmonizar o sorriso',    badgeLabel: 'Avaliação',
     icon: 'tooth',
     featured: true,
   },
@@ -189,9 +177,7 @@ export const PROCEDURES_CATALOG = [
     subtitle: 'Aparelho transparente e discreto',
     description:
       'Placas removíveis feitas sob medida que alinham os dentes aos poucos, sem fios metálicos.',
-    idealFor: 'dentes tortos ou mordida',
-    durationMin: 45,
-    badgeLabel: 'Avaliação',
+    idealFor: 'dentes tortos ou mordida',    badgeLabel: 'Avaliação',
     icon: 'smile',
     featured: true,
   },
@@ -202,9 +188,7 @@ export const PROCEDURES_CATALOG = [
     subtitle: 'Reposição fixa de dentes perdidos',
     description:
       'Devolve firmeza para mastigar e sorrir com conforto usando dentes fixos planejados com segurança.',
-    idealFor: 'recuperar um ou mais dentes',
-    durationMin: 60,
-    badgeLabel: 'Avaliação',
+    idealFor: 'recuperar um ou mais dentes',    badgeLabel: 'Avaliação',
     icon: 'shield',
     featured: true,
   },
@@ -215,9 +199,7 @@ export const PROCEDURES_CATALOG = [
     subtitle: 'Conversa e diagnóstico completo',
     description:
       'Primeira consulta para ouvir seus objetivos, examinar sua saúde bucal e montar um plano claro.',
-    idealFor: 'quem ainda não sabe o tratamento',
-    durationMin: 30,
-    badgeLabel: '30 min',
+    idealFor: 'quem ainda não sabe o tratamento',    badgeLabel: '30 min',
     icon: 'shield',
     featured: false,
   },
@@ -228,9 +210,7 @@ export const PROCEDURES_CATALOG = [
     subtitle: 'Reparo discreto de cáries ou fraturas',
     description:
       'Reconstrói a estrutura do dente com resina da cor natural, preservando ao máximo o tecido sadio.',
-    idealFor: 'cáries, infiltrações ou pequenas lascas',
-    durationMin: 60,
-    badgeLabel: '60 min',
+    idealFor: 'cáries, infiltrações ou pequenas lascas',    badgeLabel: '60 min',
     icon: 'tooth',
     featured: false,
   },
@@ -241,9 +221,7 @@ export const PROCEDURES_CATALOG = [
     subtitle: 'Tratamento de sangramento e sensibilidade',
     description:
       'Acompanhamento focado na saúde da gengiva e dos tecidos que sustentam os dentes.',
-    idealFor: 'sangramento ao escovar ou retração',
-    durationMin: 60,
-    badgeLabel: '60 min',
+    idealFor: 'sangramento ao escovar ou retração',    badgeLabel: '60 min',
     icon: 'sparkle',
     featured: false,
   },
@@ -254,9 +232,7 @@ export const PROCEDURES_CATALOG = [
     subtitle: 'Alívio da dor preservando o dente natural',
     description:
       'Procedimento preciso com anestesia confortável para eliminar infecções internas e salvar o dente.',
-    idealFor: 'dor persistente ou inflamação',
-    durationMin: 90,
-    badgeLabel: '90 min',
+    idealFor: 'dor persistente ou inflamação',    badgeLabel: '90 min',
     icon: 'shield',
     featured: false,
   },
@@ -267,9 +243,7 @@ export const PROCEDURES_CATALOG = [
     subtitle: 'Proteção contra ranger e apertamento',
     description:
       'Placa acrílica feita sob medida com escaneamento 3D para aliviar tensão muscular e desgaste dentário.',
-    idealFor: 'dor na mandíbula ou desgaste noturno',
-    durationMin: 45,
-    badgeLabel: '45 min',
+    idealFor: 'dor na mandíbula ou desgaste noturno',    badgeLabel: '45 min',
     icon: 'smile',
     featured: false,
   },
@@ -281,36 +255,3 @@ export const FEATURED_PROCEDURES = PROCEDURES_CATALOG.filter((p) => p.featured)
  * Generates 30-minute interval start times between 08:00 and 18:00
  * ensuring the full procedure duration fits inside business hours.
  */
-export function generateTimeSlots(durationMin = 30) {
-  const openMinutes = 8 * 60
-  const closeMinutes = 18 * 60
-  const slots = []
-
-  for (let start = openMinutes; start + durationMin <= closeMinutes; start += 30) {
-    const h = String(Math.floor(start / 60)).padStart(2, '0')
-    const m = String(start % 60).padStart(2, '0')
-    slots.push(`${h}:${m}`)
-  }
-
-  return slots
-}
-
-/**
- * Returns tomorrow's date in YYYY-MM-DD (or Monday if tomorrow is Sunday).
- */
-export function getMinSchedulableDate() {
-  const parts = Object.fromEntries(
-    new Intl.DateTimeFormat('en-CA', {
-      timeZone: 'America/Sao_Paulo',
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit',
-    }).formatToParts(new Date()).map(({ type, value }) => [type, value]),
-  )
-  const date = new Date(Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day) + 1))
-  if (date.getUTCDay() === 0) date.setUTCDate(date.getUTCDate() + 1)
-  const year = date.getUTCFullYear()
-  const month = String(date.getUTCMonth() + 1).padStart(2, '0')
-  const day = String(date.getUTCDate()).padStart(2, '0')
-  return `${year}-${month}-${day}`
-}
