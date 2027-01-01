@@ -239,7 +239,7 @@ export function AdminPage() {
         <section className="mx-auto max-w-5xl">
           <header className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.16em] text-accent">Durante Odonto</p>
+              <p className="text-sm font-semibold uppercase tracking-[0.16em] text-accent">Consultório Odontológico Uezu</p>
               <h1 className="mt-2 text-3xl font-semibold">Administração</h1>
               <p className="mt-2 text-sm text-ink-muted">Sessão autenticada como <strong className="text-ink">{admin.email}</strong>.</p>
             </div>
