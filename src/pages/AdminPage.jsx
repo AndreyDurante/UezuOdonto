@@ -327,7 +327,7 @@ export function AdminPage() {
   return (
     <main className="grid min-h-screen place-items-center bg-surface px-5 py-12 text-ink">
       <section className="w-full max-w-md rounded-2xl border border-border bg-surface-elevated p-8 shadow-sm">
-        <p className="text-sm font-semibold uppercase tracking-[0.16em] text-accent">Durante Odonto</p>
+        <p className="text-sm font-semibold uppercase tracking-[0.16em] text-accent">CONSULTÓRIO Odontológico Uezu</p>
         <h1 className="mt-3 text-3xl font-semibold">Acesso administrativo</h1>
         <p className="mt-2 text-sm text-ink-muted">Entre com as credenciais de administrador.</p>
         <form className="mt-8 space-y-5" onSubmit={handleLogin}>
