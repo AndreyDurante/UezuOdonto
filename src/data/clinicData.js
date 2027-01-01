@@ -1,9 +1,9 @@
 export const CLINIC_INFO = {
   name: 'Consultório Odontológico Uezu',
-  cro: 'CRO-SP 48.210',
+  cro: '',
   landline: '(11) 5621-6767',
   whatsapp: '(11) 91348-9330',
-  whatsappUrl: 'https://wa.me/5511913489330?text=Ol%C3%A1%21%20Encontrei%20o%20site%20do%20Consult%C3%B3rio%20Odontol%C3%B3gico%20Uezu%20e%20gostaria%20de%20informa%C3%A7%C3%B5es.',
+  whatsappUrl: `https://wa.me/5511913489330?text=${encodeURIComponent('Olá! Gostaria de agendar uma consulta.')}`,
   addresses: [
     'Avenida Yervant Kissajikian 3778 sala 05',
     'Vila Mariana, Rua Vergueiro 3153 sala 101',
@@ -100,39 +100,43 @@ export const TEAM_MEMBERS = [
 
 export const TESTIMONIALS = [
   {
-    id: 'fernanda-m',
+    id: 'ioneide-silva-santos',
+    rating: 5,
     quote:
-      '“Agendei pelo site em menos de um minuto e acompanhei a confirmação pelo WhatsApp. Atendimento muito calmo e pontual.”',
-    author: 'Fernanda M.',
-    procedure: 'Profilaxia e Prevenção',
+      'Trabalho com Excelência!!! Conheço mais de 12anos!!! Não troco!!! Dr.Reginaldo...Topissimo no seu trabalho!!! A atendente Andreia...superrr simpática e educada....Não troco...de Profissional por nada!!! Super recomendo!!',
+    author: 'Ioneide Silva Santos',
   },
   {
-    id: 'lucas-t',
-    quote:
-      '“Gostei muito de assistir aos vídeos antes de ir. Fui para o clareamento sabendo exatamente como seria cada etapa.”',
-    author: 'Lucas T.',
-    procedure: 'Clareamento Dental',
+    id: 'ruanne-ramos',
+    rating: 5,
+    quote: 'Ótimo sou cliente a mais de 10 anos',
+    author: 'Ruanne Ramos',
   },
   {
-    id: 'beatriz-s',
-    quote:
-      '“Ambiente silencioso e equipe muito paciente. Explicaram cada detalhe do meu alinhador sem pressa.”',
-    author: 'Beatriz S.',
-    procedure: 'Ortodontia Alinhada',
+    id: 'nailza-moreira',
+    rating: 5,
+    quote: 'Meu dentista desde pequeno.. Sem palavras 😁',
+    author: 'Nailza Moreira',
   },
   {
-    id: 'ricardo-a',
-    quote:
-      '“Eu tinha bastante receio de implante, mas o Dr. Rafael me deixou super seguro do início ao fim. Resultado impecável e recuperação tranquila.”',
-    author: 'Ricardo A.',
-    procedure: 'Reabilitação e Implantes',
+    id: 'sandra-cabral',
+    rating: 5,
+    author: 'Sandra Cabral',
   },
   {
-    id: 'juliana-p',
-    quote:
-      '“A localização na Paulista facilita muito e o horário aos sábados salvou minha rotina. As facetas ficaram extremamente naturais.”',
-    author: 'Juliana P.',
-    procedure: 'Estética e Facetas',
+    id: 'sueli-lira-de-aquino',
+    rating: 5,
+    author: 'SUELI LIRA DE AQUINO',
+  },
+  {
+    id: 'cris-tina',
+    rating: 5,
+    author: 'Cris tina',
+  },
+  {
+    id: 'bruna-souza',
+    rating: 5,
+    author: 'Bruna Souza',
   },
 ]
 

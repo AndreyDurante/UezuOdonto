@@ -13,7 +13,7 @@ export function Header() {
       <header className="sticky top-0 z-50 w-full h-[64px] lg:h-[84px] bg-surface/95 backdrop-blur-sm border-b border-border">
         <div className="w-full max-w-[1440px] h-full mx-auto px-[20px] md:px-[40px] lg:px-[80px] flex items-center justify-between gap-[16px]">
           <div className="flex items-center lg:w-[220px] shrink-0">
-            <BrandLogo size="responsive" />
+            <BrandLogo size="responsive" mobileName="Consultório Uezu" />
           </div>
 
           <nav

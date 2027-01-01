@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { FaEye, FaEyeSlash } from 'react-icons/fa'
 import { ApiError } from '../services/apiClient'
 import { entrarAdmin, obterSessaoAdmin, sairAdmin } from '../services/adminApi'
 import {
@@ -35,6 +36,7 @@ export function AdminPage() {
   const [checkingSession, setCheckingSession] = useState(true)
   const [email, setEmail] = useState('')
   const [senha, setSenha] = useState('')
+  const [senhaVisivel, setSenhaVisivel] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [errorMessage, setErrorMessage] = useState('')
   const [view, setView] = useState('dentistas')
@@ -330,7 +332,10 @@ export function AdminPage() {
         <p className="mt-2 text-sm text-ink-muted">Entre com as credenciais de administrador.</p>
         <form className="mt-8 space-y-5" onSubmit={handleLogin}>
           <label className="block text-sm font-medium" htmlFor="admin-email">E-mail<input className="mt-2 block w-full rounded-lg border border-border bg-white px-3 py-3 text-base outline-none focus:border-accent focus:ring-2 focus:ring-accent/20" id="admin-email" name="email" type="email" autoComplete="username" required maxLength={254} value={email} onChange={(event) => setEmail(event.target.value)} /></label>
-          <label className="block text-sm font-medium" htmlFor="admin-password">Senha<input className="mt-2 block w-full rounded-lg border border-border bg-white px-3 py-3 text-base outline-none focus:border-accent focus:ring-2 focus:ring-accent/20" id="admin-password" name="senha" type="password" autoComplete="current-password" required value={senha} onChange={(event) => setSenha(event.target.value)} /></label>
+          <div>
+            <label className="block text-sm font-medium" htmlFor="admin-password">Senha</label>
+            <span className="relative mt-2 block"><input className="block w-full rounded-lg border border-border bg-white px-3 py-3 pr-12 text-base outline-none focus:border-accent focus:ring-2 focus:ring-accent/20" id="admin-password" name="senha" type={senhaVisivel ? 'text' : 'password'} autoComplete="current-password" required value={senha} onChange={(event) => setSenha(event.target.value)} /><button className="absolute inset-y-0 right-0 flex items-center px-3 text-ink-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent" type="button" aria-label={senhaVisivel ? 'Ocultar senha' : 'Mostrar senha'} aria-pressed={senhaVisivel} onClick={() => setSenhaVisivel((visivel) => !visivel)}>{senhaVisivel ? <FaEyeSlash aria-hidden="true" /> : <FaEye aria-hidden="true" />}</button></span>
+          </div>
           {errorMessage && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-800" role="alert">{errorMessage}</p>}
           <button className="w-full rounded-lg bg-accent px-5 py-3 font-semibold text-white hover:bg-accent-deep disabled:cursor-wait disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" type="submit" disabled={submitting}>{submitting ? 'Verificando…' : 'Entrar'}</button>
         </form>

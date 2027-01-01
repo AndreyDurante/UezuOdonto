@@ -11,20 +11,43 @@ const SIZE_STYLES = {
   },
 }
 
-export function BrandLogo({ size = 'lg', href = '#inicio', className = '' }) {
+export function BrandLogo({
+  size = 'lg',
+  href = '#inicio',
+  className = '',
+  mobileName,
+}) {
   const config = SIZE_STYLES[size] ?? SIZE_STYLES.lg
 
   return (
     <a
       href={href}
+      aria-label={CLINIC_INFO.name}
       className={`inline-flex items-center gap-[10px] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent rounded-sm ${className}`}
     >
       <ToothLogoIcon className={config.iconClass} />
-      <span
-        className={`font-semibold tracking-[-0.02em] text-ink ${config.text}`}
-      >
-        {CLINIC_INFO.name}
-      </span>
+      {mobileName ? (
+        <>
+          <span
+            aria-hidden="true"
+            className={`font-semibold tracking-[-0.02em] text-ink md:hidden ${config.text}`}
+          >
+            {mobileName}
+          </span>
+          <span
+            aria-hidden="true"
+            className={`hidden font-semibold tracking-[-0.02em] text-ink md:inline ${config.text}`}
+          >
+            {CLINIC_INFO.name}
+          </span>
+        </>
+      ) : (
+        <span
+          className={`font-semibold tracking-[-0.02em] text-ink ${config.text}`}
+        >
+          {CLINIC_INFO.name}
+        </span>
+      )}
     </a>
   )
 }

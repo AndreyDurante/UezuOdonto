@@ -1,8 +1,9 @@
 import { CLINIC_INFO } from '../../../data/clinicData'
 import { Container } from '../../ui/Container'
 import { Section } from '../../ui/Section'
-import { InstagramIcon, MapPinIcon, PhoneIcon } from '../../icons/Icons'
+import { ArrowRightIcon, InstagramIcon, MapPinIcon, PhoneIcon } from '../../icons/Icons'
 import { ContactInfoItem } from './ContactInfoItem'
+import { Button } from '../../ui/Button'
 
 export function ContactSection() {
   return (
@@ -41,6 +42,18 @@ export function ContactSection() {
             href={CLINIC_INFO.instagramUrl}
           />
         </div>
+        <Button
+          variant="primary"
+          size="lg"
+          as="a"
+          href={CLINIC_INFO.whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="w-full sm:w-fit min-h-[48px]"
+        >
+          <span>Agende sua consulta pelo WhatsApp</span>
+          <ArrowRightIcon size={16} />
+        </Button>
       </Container>
     </Section>
   )
