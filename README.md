@@ -1,61 +1,52 @@
-# Consultório Odontológico Uezu
+Consultório Odontológico Uezu
 
-Site institucional do Consultório Odontológico Uezu, com apresentação dos serviços e da equipe, catálogo de procedimentos e contato direto pelo WhatsApp. O painel administrativo mantém o cadastro de dentistas e procedimentos.
+Acesse: https://uezu-odonto.vercel.app/
 
-## Funcionalidades
+Site institucional de um consultório de Implantodontia e Periodontia, com painel administrativo para manter a equipe e os procedimentos.
 
-- Site institucional responsivo do Consultório Odontológico Uezu;
-- apresentação de Implantodontia, Periodontia, equipe e procedimentos;
-- chamada click-to-chat para conversa pelo WhatsApp `5511913489330`;
-- autenticação administrativa com gerenciamento de dentistas e procedimentos;
-- API com validação, CORS, rate limiting, logs e health checks;
-- persistência em MongoDB.
+Objetivos
+Apresentar o consultório, os serviços e a equipe.
+Levar o visitante a conversar pelo WhatsApp.
+Permitir que o consultório atualize dentistas e procedimentos sem mexer no código.
+Área administrativa (/admin)
 
-O site direciona interessados ao WhatsApp. Não há formulário nem API para marcar consultas.
+Área restrita para o consultório manter o conteúdo do site sem mexer no código: cadastrar, editar e remover dentistas e procedimentos.
 
-## Tecnologias
+Autenticação: o acesso é feito com e-mail e senha de um único administrador. A senha é guardada apenas como hash bcrypt. Após o login, a API cria um token JWT válido por 8 horas, enviado em cookie HttpOnly e SameSite=Strict (e Secure em produção). As demais rotas administrativas exigem esse cookie, e o login aceita até 5 tentativas a cada 5 minutos.
 
-- React 19 e Vite;
-- Node.js e Express 5;
-- MongoDB com Mongoose;
-- Tailwind CSS;
-- JWT em cookie `HttpOnly` para a área administrativa;
-- Node.js Test Runner para testes do backend.
+Tecnologias
+Camada	Ferramentas
+Front-end	React 19, Vite, Tailwind CSS, React Router
+Back-end	Node.js, Express 5
+Banco de dados	MongoDB, Mongoose
+Segurança	JWT, bcrypt, Helmet, CORS, rate limiting
+Logs, testes e deploy	Pino, Node.js Test Runner, Vercel
+Decisões
+WhatsApp no lugar de agendamento online: o projeto nasceu de uma base com agenda própria. Ela foi removida para o contato acontecer no canal direto do consultório, com menos partes para manter.
+Link wa.me, sem API do WhatsApp: resolve o contato sem integração nem mensagens automáticas.
+Sessão em cookie HttpOnly: o token do administrador não fica acessível ao JavaScript da página.
+Registros antigos preservados: remover a funcionalidade não apaga dados que já estavam no banco.
+Um repositório só: front-end em src/, API em backend/ e entrada serverless em api/.
+Como executar
 
-## Pré-requisitos
+Requisitos: Node.js 20+ (confira a versão exigida pelo Vite), npm e MongoDB.
 
-- Node.js 20 ou superior;
-- npm;
-- MongoDB local ou uma instância acessível por URI.
-
-## Inicialização
-
-Instale as dependências na raiz do projeto:
-
-```bash
+bash
 npm install
-```
+cp .env.example backend/.env   # no Windows: copy .env.example backend\.env
+npm run admin:hash             # gera o hash da senha do administrador
 
-Crie `backend/.env` a partir de `.env.example` e configure `MONGODB_URI`, `JWT_SECRET`, `ADMIN_EMAIL` e `ADMIN_PASSWORD_HASH`. O segredo JWT deve ter pelo menos 32 caracteres. Gere o hash bcrypt do administrador com `npm run admin:hash`.
+Em backend/.env, configure MONGODB_URI, JWT_SECRET (32+ caracteres), ADMIN_EMAIL e ADMIN_PASSWORD_HASH. Depois, em dois terminais:
 
-Inicie a API e o frontend em terminais separados com `npm run server:dev` e `npm run dev`. O site fica em `http://localhost:5173` e a API em `http://localhost:3000`.
+bash
+npm run server:dev   # API em http://localhost:3000
+npm run dev          # site em http://localhost:5173
 
-## Scripts
+Outros comandos: npm run build, npm run lint e npm run test:backend.
 
-| Comando | Descrição |
-| --- | --- |
-| `npm run dev` | inicia o frontend |
-| `npm run server:dev` | inicia a API com reinicialização automática |
-| `npm run server` | inicia a API |
-| `npm run build` | gera o build do frontend |
-| `npm run lint` | verifica o código |
-| `npm run test:backend` | executa os testes do backend |
-| `npm run admin:hash` | gera hash bcrypt da senha administrativa |
-
-## API
-
-As rotas disponíveis estão descritas em [docAPI.md](docAPI.md). Os health checks são `GET /api/health` e `GET /api/health/ready`.
-
-## Segurança
-
-Não versione credenciais reais. Mantenha segredos de produção em um gerenciador seguro.
+API
+Rota	Acesso
+GET /api/procedimentos, GET /api/dentistas	público
+/admin/login	público
+/admin/procedimentos, /admin/dentistas	administrador
+GET /api/health, GET /api/health/ready	monitoramento
